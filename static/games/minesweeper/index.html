@@ -8,4 +8,4 @@ function draw(){B.innerHTML=Array.from({length:81},(_,i)=>{let t='',bg='#2a2f3d'
 function clickCell(i){if(over)return;if(mines.has(i)){over=true;mines.forEach(m=>open.add(m));draw();document.getElementById('info').textContent='踩雷了，重开再来';return}reveal(i);draw();if(open.size===81-M){over=true;document.getElementById('info').textContent='🎉 扫雷成功！'}}
 function flagCell(i){if(open.has(i))return;flag.has(i)?flag.delete(i):flag.add(i);draw()}
 init();
-</script></div></body></html>
+</script></div><script src="/js/player.js"></script></body></html>
