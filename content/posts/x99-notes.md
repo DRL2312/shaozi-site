@@ -16,3 +16,9 @@ description: ""
 - 每一步排查的结果和最后结论。
 
 > 这篇是草稿（`draft: true`），不会发布。补完把 `draft` 改成 `false`。
+
+
+![图片](/images/1797760880029-ScreenShot_2026-12-10_214706_792.png)
+
+
+
