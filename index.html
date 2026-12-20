@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>贪吃蛇 · 勺子工坊</title><link rel="stylesheet" href="/css/style.css"><style>.wrap{max-width:640px;margin:0 auto;padding:24px 16px;text-align:center}.board{display:grid;gap:6px;justify-content:center;margin:16px auto}</style></head><body><header class="site-header"><a class="brand" href="/">勺子工坊</a><nav><a href="/games/">小游戏</a><a href="/tools/">工具箱</a><a href="/posts/">文章</a></nav></header><div class="wrap"><h1>贪吃蛇</h1><p>分数 <b id="score">0</b> <button onclick="init()">重开</button></p><canvas id="c" width="400" height="400" style="background:#171b24;border-radius:12px;max-width:100%"></canvas><p style="color:var(--muted)">方向键 / WASD / 滑动</p>
+<script>
+const c=document.getElementById('c').getContext('2d');let snake,dir,food,score,timer;
+function init(){snake=[[10,10]];dir=[1,0];score=0;place();clearInterval(timer);timer=setInterval(step,140);draw()}
+function place(){food=[Math.random()*20|0,Math.random()*20|0]}
+function step(){let h=[snake[0][0]+dir[0],snake[0][1]+dir[1]];if(h[0]<0||h[0]>19||h[1]<0||h[1]>19||snake.some(p=>p[0]===h[0]&&p[1]===h[1])){clearInterval(timer);alert('游戏结束，分数 '+score);return}snake.unshift(h);if(h[0]===food[0]&&h[1]===food[1]){score+=10;place()}else snake.pop();draw()}
+function draw(){document.getElementById('score').textContent=score;c.fillStyle='#171b24';c.fillRect(0,0,400,400);c.fillStyle='#e5484d';c.fillRect(food[0]*20+2,food[1]*20+2,16,16);c.fillStyle='#f0a35e';snake.forEach(p=>c.fillRect(p[0]*20+1,p[1]*20+1,18,18))}
+addEventListener('keydown',e=>{let m={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1],a:[-1,0],d:[1,0],w:[0,-1],s:[0,1]}[e.key];if(m&&!(m[0]===-dir[0]&&m[1]===-dir[1])){e.preventDefault();dir=m}});
+let tx,ty;addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY});
+addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.max(Math.abs(dx),Math.abs(dy))>30)dir=Math.abs(dx)>Math.abs(dy)?[dx>0?1:-1,0]:[0,dy>0?1:-1]});
+init();
+</script></div></body></html>
