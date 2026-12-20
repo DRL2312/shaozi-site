@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>扫雷 · 勺子工坊</title><link rel="stylesheet" href="/css/style.css"><style>.wrap{max-width:640px;margin:0 auto;padding:24px 16px;text-align:center}.board{display:grid;gap:6px;justify-content:center;margin:16px auto}</style></head><body><header class="site-header"><a class="brand" href="/">勺子工坊</a><nav><a href="/games/">小游戏</a><a href="/tools/">工具箱</a><a href="/posts/">文章</a></nav></header><div class="wrap"><h1>扫雷</h1><p><span id="info">9×9 · 10 颗雷</span> <button onclick="init()">重开</button></p><div id="b" class="board" style="grid-template-columns:repeat(9,36px)"></div>
+<script>
+const N=9,M=10;let mines,open,flag,over;const B=document.getElementById('b');
+function init(){mines=new Set();while(mines.size<M)mines.add(Math.random()*81|0);open=new Set();flag=new Set();over=false;draw()}
+function cnt(i){let x=i%9,y=i/9|0,c=0;for(let dy=-1;dy<2;dy++)for(let dx=-1;dx<2;dx++){let nx=x+dx,ny=y+dy;if(nx>=0&&nx<9&&ny>=0&&ny<9&&mines.has(ny*9+nx))c++}return c}
+function reveal(i){if(open.has(i)||flag.has(i))return;open.add(i);if(cnt(i)===0&&!mines.has(i)){let x=i%9,y=i/9|0;for(let dy=-1;dy<2;dy++)for(let dx=-1;dx<2;dx++){let nx=x+dx,ny=y+dy;if(nx>=0&&nx<9&&ny>=0&&ny<9)reveal(ny*9+nx)}}}
+function draw(){B.innerHTML=Array.from({length:81},(_,i)=>{let t='',bg='#2a2f3d';if(open.has(i)){bg='#171b24';t=mines.has(i)?'💣':(cnt(i)||'')}else if(flag.has(i))t='🚩';return `<button style="width:36px;height:36px;padding:0;background:${bg};color:#e8eaf0" onclick="clickCell(${i})" oncontextmenu="event.preventDefault();flagCell(${i})">${t}</button>`}).join('')}
+function clickCell(i){if(over)return;if(mines.has(i)){over=true;mines.forEach(m=>open.add(m));draw();document.getElementById('info').textContent='踩雷了，重开再来';return}reveal(i);draw();if(open.size===81-M){over=true;document.getElementById('info').textContent='🎉 扫雷成功！'}}
+function flagCell(i){if(open.has(i))return;flag.has(i)?flag.delete(i):flag.add(i);draw()}
+init();
+</script></div></body></html>
