@@ -18,15 +18,20 @@ button{background:var(--accent);color:#1a1206;border:0;border-radius:8px;padding
 .qr-card strong{display:block;color:var(--text);font-size:15px;margin-bottom:4px}
 .qr-card span{color:var(--muted);font-size:13px;line-height:1.5}
 
-article img,main img{width:auto!important;max-width:min(100%,480px)!important;max-height:65vh;height:auto!important;object-fit:contain;display:block;margin:16px auto;border-radius:12px}
+article img,main img{width:auto!important;max-width:min(100%,420px)!important;max-height:55vh;height:auto!important;object-fit:contain;display:block;margin:16px auto;border-radius:12px}
 article iframe,main iframe{max-width:100%;width:min(100%,640px);aspect-ratio:16/9;height:auto;display:block;margin:16px auto;border:0;border-radius:12px}
 
-#musicBox{position:fixed;left:18px;bottom:18px;z-index:99;display:flex;align-items:center;gap:10px}
-#musicDisc{width:52px;height:52px;border-radius:50%;font-size:24px;background:var(--card);border:2px solid var(--accent);color:var(--text);cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.4)}
-#musicDisc.spinning{animation:spin 4s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-#musicPanel{display:none;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px 14px}
-#musicPanel.open{display:block}
-#musicName{font-size:13px;color:var(--muted);margin-bottom:6px;max-width:180px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#musicPanel button{background:transparent;color:var(--text);font-size:18px;padding:4px 8px}
 .qr-card img{width:96px!important;height:96px!important;max-width:96px!important;margin:0!important}
+
+#musicBox{position:fixed;left:18px;bottom:18px;z-index:99;display:flex;align-items:center;gap:10px}
+#musicDisc{width:56px;height:56px;border-radius:50%;padding:0;background:rgba(26,30,39,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:2px solid rgba(240,163,94,.8);background-size:cover;background-position:center;box-shadow:0 6px 20px rgba(0,0,0,.45);cursor:pointer;display:flex;align-items:center;justify-content:center}
+#discIcon{font-size:24px}
+#musicDisc.spinning{animation:spin 5s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#musicPanel{background:rgba(26,30,39,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:10px 16px;opacity:0;transform:translateX(-12px);pointer-events:none;transition:all .35s ease}
+#musicPanel.open{opacity:1;transform:none;pointer-events:auto}
+#musicName{font-size:13px;color:var(--text);margin-bottom:4px;max-width:180px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#musicPanel .mBtns{display:flex;gap:4px}
+#musicPanel button{background:transparent;color:var(--text);font-size:18px;padding:4px 8px;cursor:pointer}
+#preview img{width:auto!important;max-width:min(100%,420px)!important;max-height:55vh;height:auto!important;object-fit:contain;display:block;margin:16px auto;border-radius:12px}
+#preview iframe{width:min(100%,640px);aspect-ratio:16/9;height:auto;display:block;margin:16px auto;border:0;border-radius:12px}
