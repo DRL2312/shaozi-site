@@ -23,3 +23,12 @@ panel.onmouseenter=()=>clearTimeout(timer);
 panel.onmouseleave=show;
 load();
 })();
+
+// drag to move, stays on left side area, position remembered
+(function(){const box=document.getElementById("musicBox"),disc=document.getElementById("musicDisc");let sx,sy,ox,oy,drag=false,moved=false;
+try{const pos=JSON.parse(localStorage.getItem("musicPos"));if(pos){box.style.left=pos.x+"px";box.style.top=pos.y+"px";box.style.bottom="auto"}}catch(e){}
+disc.addEventListener("pointerdown",e=>{drag=true;moved=false;sx=e.clientX;sy=e.clientY;const r=box.getBoundingClientRect();ox=r.left;oy=r.top;disc.setPointerCapture(e.pointerId)});
+disc.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)+Math.abs(dy)>6)moved=true;if(moved){box.style.left=Math.max(4,Math.min(innerWidth-70,ox+dx))+"px";box.style.top=Math.max(4,Math.min(innerHeight-70,oy+dy))+"px";box.style.bottom="auto"}});
+disc.addEventListener("pointerup",()=>{drag=false;if(moved){try{localStorage.setItem("musicPos",JSON.stringify({x:parseInt(box.style.left),y:parseInt(box.style.top)}))}catch(e){} }});
+disc.addEventListener("click",e=>{if(moved){e.stopImmediatePropagation();moved=false}},true);
+})();
