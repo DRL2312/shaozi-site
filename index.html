@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>五子棋 · 勺子工坊</title><link rel="stylesheet" href="/css/style.css"><style>.wrap{max-width:640px;margin:0 auto;padding:24px 16px;text-align:center}.board{display:grid;gap:6px;justify-content:center;margin:16px auto}</style></head><body><header class="site-header"><a class="brand" href="/">勺子工坊</a><nav><a href="/games/">小游戏</a><a href="/tools/">工具箱</a><a href="/posts/">文章</a></nav></header><div class="wrap"><h1>五子棋</h1><p id="info">你执黑，先行</p><button onclick="init()">重开</button><div id="b" class="board" style="grid-template-columns:repeat(15,26px);gap:2px"></div>
+<script>
+const N=15;let g,over;const B=document.getElementById('b');
+function init(){g=Array(225).fill(0);over=false;document.getElementById('info').textContent='你执黑，先行';draw()}
+function draw(){B.innerHTML=g.map((v,i)=>`<button style="width:26px;height:26px;padding:0;border-radius:50%;background:${v===1?'#111':v===2?'#eee':'#c8a165'};border:1px solid #8a6d3b" onclick="play(${i})"></button>`).join('')}
+function win(i,p){let x=i%15,y=i/15|0;for(let[dx,dy]of[[1,0],[0,1],[1,1],[1,-1]]){let c=1;for(let s of[1,-1])for(let k=1;k<5;k++){let nx=x+dx*k*s,ny=y+dy*k*s;if(nx<0||nx>14||ny<0||ny>14||g[ny*15+nx]!==p)break;c++}if(c>=5)return true}return false}
+function score(i,p){let x=i%15,y=i/15|0,best=0;for(let[dx,dy]of[[1,0],[0,1],[1,1],[1,-1]]){let c=1;for(let s of[1,-1])for(let k=1;k<5;k++){let nx=x+dx*k*s,ny=y+dy*k*s;if(nx<0||nx>14||ny<0||ny>14||g[ny*15+nx]!==p)break;c++}best=Math.max(best,c)}return best}
+function play(i){if(over||g[i])return;g[i]=1;if(win(i,1)){over=true;draw();document.getElementById('info').textContent='🎉 你赢了！';return}
+let best=-1,bi=-1;for(let j=0;j<225;j++){if(g[j])continue;let s=score(j,2)*2+score(j,1)*1.8;if(s>best){best=s;bi=j}}
+g[bi]=2;draw();if(win(bi,2)){over=true;document.getElementById('info').textContent='电脑赢了，再来一局'}}
+init();
+</script></div></body></html>
