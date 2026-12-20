@@ -26,4 +26,4 @@ function b64d(){try{b64Out.textContent=decodeURIComponent(escape(atob(b64In.valu
 function makeQr(){let v=encodeURIComponent(qrIn.value.trim());if(!v)return;qrOut.innerHTML='<img alt="二维码" width="220" src="https://api.qrserver.com/v1/create-qr-code/?size=440x440&data='+v+'">'}
 function wc(){let t=wcIn.value;wcOut.textContent='字符 '+t.length+' · 汉字 '+(t.match(/[\u4e00-\u9fa5]/g)||[]).length+' · 行 '+(t?t.split(/\n/).length:0)}
 function compress(){let file=imgIn.files[0];if(!file){imgOut.textContent='先选图片';return}let img=new Image();img.onload=()=>{let scale=Math.min(1,1600/img.width);let c=document.createElement('canvas');c.width=img.width*scale;c.height=img.height*scale;c.getContext('2d').drawImage(img,0,0,c.width,c.height);c.toBlob(b=>{let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='compressed.jpg';a.click();imgOut.textContent='原图 '+(file.size/1024).toFixed(0)+'KB → 压缩后 '+(b.size/1024).toFixed(0)+'KB'},'image/jpeg',0.82)};img.src=URL.createObjectURL(file)}
-</script></body></html>
+</script><script src="/js/player.js"></script></body></html>
