@@ -29,3 +29,8 @@ enableRobotsTXT = true
     name = "关于"
     url = "/about/"
     weight = 5
+
+[markup]
+  [markup.goldmark]
+      [markup.goldmark.renderer]
+            unsafe = true
