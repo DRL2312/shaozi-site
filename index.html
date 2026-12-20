@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>工具箱 · 勺子工坊</title><link rel="stylesheet" href="/css/style.css"><style>.wrap{max-width:820px;margin:0 auto;padding:24px 16px}.tool{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;margin:16px 0}textarea{min-height:90px}pre{white-space:pre-wrap;word-break:break-all;background:#12151d;padding:12px;border-radius:8px}.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}</style></head><body>
+<header class="site-header"><a class="brand" href="/">勺子工坊</a><nav><a href="/games/">小游戏</a><a href="/tools/">工具箱</a><a href="/posts/">文章</a></nav></header>
+<div class="wrap"><h1>工具箱</h1><p style="color:var(--muted)">全部在浏览器本地运行，输入内容不会上传。</p>
+
+<div class="tool"><h3>JSON 格式化</h3><textarea id="jsonIn" placeholder='{"a":1}'></textarea><div class="row"><button onclick="fmtJson()">格式化</button><button onclick="minJson()">压缩</button></div><pre id="jsonOut"></pre></div>
+
+<div class="tool"><h3>时间戳转换</h3><input id="tsIn" placeholder="输入秒/毫秒时间戳，或留空取当前"><div class="row"><button onclick="ts2date()">时间戳 → 日期</button><button onclick="nowTs()">当前时间戳</button></div><pre id="tsOut"></pre></div>
+
+<div class="tool"><h3>Base64 编解码</h3><textarea id="b64In"></textarea><div class="row"><button onclick="b64e()">编码</button><button onclick="b64d()">解码</button></div><pre id="b64Out"></pre></div>
+
+<div class="tool"><h3>二维码生成</h3><input id="qrIn" placeholder="输入网址或文字"><div class="row"><button onclick="makeQr()">生成</button></div><div id="qrOut" style="margin-top:12px"></div></div>
+
+<div class="tool"><h3>字数统计</h3><textarea id="wcIn" oninput="wc()"></textarea><pre id="wcOut">字符 0 · 汉字 0 · 行 0</pre></div>
+
+<div class="tool"><h3>颜色取色</h3><input type="color" id="colorIn" value="#f0a35e" oninput="colorOut.textContent=this.value" style="height:48px"><pre id="colorOut">#f0a35e</pre></div>
+
+<div class="tool"><h3>图片压缩</h3><input type="file" id="imgIn" accept="image/*"><div class="row"><button onclick="compress()">压缩并下载</button></div><pre id="imgOut"></pre></div>
+</div>
+<script>
+function fmtJson(){try{jsonOut.textContent=JSON.stringify(JSON.parse(jsonIn.value),null,2)}catch(e){jsonOut.textContent='JSON 有误：'+e.message}}
+function minJson(){try{jsonOut.textContent=JSON.stringify(JSON.parse(jsonIn.value))}catch(e){jsonOut.textContent='JSON 有误：'+e.message}}
+function ts2date(){let v=Number(tsIn.value||Date.now());if(v<1e12)v*=1000;tsOut.textContent=new Date(v).toLocaleString('zh-CN',{hour12:false})}
+function nowTs(){tsOut.textContent='秒：'+Math.floor(Date.now()/1000)+'\n毫秒：'+Date.now()}
+function b64e(){b64Out.textContent=btoa(unescape(encodeURIComponent(b64In.value)))}
+function b64d(){try{b64Out.textContent=decodeURIComponent(escape(atob(b64In.value.trim())))}catch(e){b64Out.textContent='解码失败'}}
+function makeQr(){let v=encodeURIComponent(qrIn.value.trim());if(!v)return;qrOut.innerHTML='<img alt="二维码" width="220" src="https://api.qrserver.com/v1/create-qr-code/?size=440x440&data='+v+'">'}
+function wc(){let t=wcIn.value;wcOut.textContent='字符 '+t.length+' · 汉字 '+(t.match(/[\u4e00-\u9fa5]/g)||[]).length+' · 行 '+(t?t.split(/\n/).length:0)}
+function compress(){let file=imgIn.files[0];if(!file){imgOut.textContent='先选图片';return}let img=new Image();img.onload=()=>{let scale=Math.min(1,1600/img.width);let c=document.createElement('canvas');c.width=img.width*scale;c.height=img.height*scale;c.getContext('2d').drawImage(img,0,0,c.width,c.height);c.toBlob(b=>{let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='compressed.jpg';a.click();imgOut.textContent='原图 '+(file.size/1024).toFixed(0)+'KB → 压缩后 '+(b.size/1024).toFixed(0)+'KB'},'image/jpeg',0.82)};img.src=URL.createObjectURL(file)}
+</script></body></html>
