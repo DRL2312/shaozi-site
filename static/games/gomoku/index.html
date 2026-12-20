@@ -9,4 +9,4 @@ function play(i){if(over||g[i])return;g[i]=1;if(win(i,1)){over=true;draw();docum
 let best=-1,bi=-1;for(let j=0;j<225;j++){if(g[j])continue;let s=score(j,2)*2+score(j,1)*1.8;if(s>best){best=s;bi=j}}
 g[bi]=2;draw();if(win(bi,2)){over=true;document.getElementById('info').textContent='电脑赢了，再来一局'}}
 init();
-</script></div></body></html>
+</script></div><script src="/js/player.js"></script></body></html>
