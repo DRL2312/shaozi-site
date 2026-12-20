@@ -35,3 +35,7 @@ article iframe,main iframe{max-width:100%;width:min(100%,640px);aspect-ratio:16/
 #musicPanel button{background:transparent;color:var(--text);font-size:18px;padding:4px 8px;cursor:pointer}
 #preview img{width:auto!important;max-width:min(100%,420px)!important;max-height:55vh;height:auto!important;object-fit:contain;display:block;margin:16px auto;border-radius:12px}
 #preview iframe{width:min(100%,640px);aspect-ratio:16/9;height:auto;display:block;margin:16px auto;border:0;border-radius:12px}
+
+#musicBox{transition:transform .35s ease}
+#musicBox.edge-hide{transform:translateX(-50%)}
+#musicBox.edge-hide.edge-show,#musicBox.edge-hide:hover{transform:none}
