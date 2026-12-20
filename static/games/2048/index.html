@@ -9,4 +9,4 @@ addEventListener('keydown',e=>{let m={ArrowLeft:0,ArrowRight:1,ArrowUp:2,ArrowDo
 let tx,ty;addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY});
 addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.max(Math.abs(dx),Math.abs(dy))>30)move(Math.abs(dx)>Math.abs(dy)?(dx>0?1:0):(dy>0?3:2))});
 init();
-</script></div></body></html>
+</script></div><script src="/js/player.js"></script></body></html>
