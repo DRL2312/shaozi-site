@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>写文章 · 勺子工坊</title><link rel="stylesheet" href="/css/style.css">
+<style>.wrap{max-width:1100px;margin:0 auto;padding:24px 16px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:760px){.grid{grid-template-columns:1fr}}#content{min-height:420px;font-family:monospace}#preview{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;min-height:420px;overflow:auto}#preview img{max-width:100%}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}label{color:var(--muted);font-size:14px}.post-item{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border)}</style></head>
+<body><header class="site-header"><a class="brand" href="/">勺子工坊</a><nav><a href="/">首页</a><a href="/posts/">文章</a></nav></header>
+<div class="wrap">
+<div id="loginBox"><h1>写文章</h1><p style="color:var(--muted)">输入管理密码进入编辑页。</p>
+<input type="password" id="pwd" placeholder="管理密码" style="max-width:320px"><div class="row"><button onclick="login()">进入</button><span id="loginMsg"></span></div></div>
+
+<div id="editor" style="display:none">
+<h1 id="edTitle">写新文章</h1>
+<div class="row"><button onclick="newPost()">＋ 新文章</button><button onclick="loadList()">刷新文章列表</button><span id="msg"></span></div>
+<div id="postList"></div>
+<div class="row"><input id="title" placeholder="文章标题" style="flex:2">
+<select id="category" style="flex:1"><option>生活</option><option>建站</option><option>硬件</option><option>工具</option><option>游戏</option></select>
+<input id="tags" placeholder="标签，逗号分隔" style="flex:1"></div>
+<div class="row"><label><input type="checkbox" id="draft" style="width:auto"> 存为草稿（网站上不显示）</label>
+<button onclick="document.getElementById('imgFile').click()">插入图片</button><input type="file" id="imgFile" accept="image/*" hidden>
+<button onclick="insertBili()">插入 B 站视频</button></div>
+<div class="grid"><textarea id="content" placeholder="正文，支持 Markdown。图片可以直接拖进来。"></textarea><div id="preview"></div></div>
+<div class="row"><button onclick="publish()" style="font-size:16px;padding:12px 32px">发布</button><span id="pubMsg"></span></div>
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script>
+let password="", currentFile=null;
+const $=id=>document.getElementById(id);
+async function api(body){const r=await fetch("/api/admin",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({password,...body})});const d=await r.json();if(!r.ok)throw new Error(d.error||r.status);return d}
+async function login(){password=$("pwd").value;try{await api({action:"login"});$("loginBox").style.display="none";$("editor").style.display="block";loadList()}catch(e){$("loginMsg").textContent=e.message}}
+$("pwd").addEventListener("keydown",e=>{if(e.key==="Enter")login()});
+async function loadList(){try{const d=await api({action:"list"});$("postList").innerHTML=d.posts.map(p=>`<div class="post-item"><span>${p.draft?"📝草稿 ":""}${p.title}</span><span><button onclick="editPost('${p.file}')">编辑</button> <button onclick="delPost('${p.file}')">删除</button></span></div>`).join("")}catch(e){$("msg").textContent=e.message}}
+function newPost(){currentFile=null;$("edTitle").textContent="写新文章";$("title").value="";$("tags").value="";$("content").value="";$("draft").checked=false;preview()}
+async function editPost(file){try{const d=await api({action:"get",file});currentFile=file;const m=d.text.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);if(m){$("title").value=(m[1].match(/title:\s*"?([^"\n]+)"?/)||[])[1]||"";$("draft").checked=/draft:\s*true/.test(m[1]);$("content").value=m[2].trim()}else $("content").value=d.text;$("edTitle").textContent="编辑："+file;preview();window.scrollTo(0,document.body.scrollHeight)}catch(e){alert(e.message)}}
+async function delPost(file){if(!confirm("确定删除这篇文章？"))return;try{await api({action:"delete",file});loadList()}catch(e){alert(e.message)}}
+function preview(){$("preview").innerHTML=marked.parse($("content").value||"")}
+$("content").addEventListener("input",preview);
+async function uploadImage(file){$("pubMsg").textContent="图片上传中…";const data=await new Promise(res=>{const r=new FileReader();r.onload=()=>res(r.result.split(",")[1]);r.readAsDataURL(file)});const d=await api({action:"upload",name:file.name,data});const ta=$("content");ta.setRangeText(`\n![图片](${d.url})\n`,ta.selectionStart,ta.selectionEnd,"end");preview();$("pubMsg").textContent="图片已插入"}
+$("imgFile").addEventListener("change",e=>{if(e.target.files[0])uploadImage(e.target.files[0]).catch(err=>alert(err.message))});
+$("content").addEventListener("drop",e=>{const f=[...e.dataTransfer.files].find(f=>f.type.startsWith("image/"));if(f){e.preventDefault();uploadImage(f).catch(err=>alert(err.message))}});
+function insertBili(){const url=prompt("粘贴 B 站视频链接");if(!url)return;const m=url.match(/BV[\w]+/);if(!m){alert("没找到 BV 号");return}const ta=$("content");ta.setRangeText(`\n<iframe src="//player.bilibili.com/player.html?bvid=${m[0]}&page=1" scrolling="no" frameborder="no" allowfullscreen="true" style="width:100%;aspect-ratio:16/9"></iframe>\n`,ta.selectionStart,ta.selectionEnd,"end");preview()}
+async function publish(){if(!$("title").value.trim()){alert("先填标题");return}$("pubMsg").textContent="发布中…";try{const d=await api({action:"publish",file:currentFile,title:$("title").value.trim(),category:$("category").value,tags:$("tags").value,draft:$("draft").checked,content:$("content").value});currentFile=d.file;$("pubMsg").innerHTML=$("draft").checked?"草稿已保存":"发布成功，一两分钟后上线：<a href='"+d.url+"' target='_blank'>"+d.url+"</a>";loadList()}catch(e){$("pubMsg").textContent="失败："+e.message}}
+</script></body></html>
