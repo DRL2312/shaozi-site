@@ -17,3 +17,6 @@ button{background:var(--accent);color:#1a1206;border:0;border-radius:8px;padding
 .qr-card img{border-radius:10px;background:#fff;padding:4px}
 .qr-card strong{display:block;color:var(--text);font-size:15px;margin-bottom:4px}
 .qr-card span{color:var(--muted);font-size:13px;line-height:1.5}
+
+article img,main img{max-width:min(100%,640px);height:auto;display:block;margin:16px auto;border-radius:12px}
+article iframe,main iframe{max-width:100%;width:min(100%,720px);aspect-ratio:16/9;height:auto;display:block;margin:16px auto;border:0;border-radius:12px}
