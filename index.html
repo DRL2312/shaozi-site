@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2048 · 勺子工坊</title><link rel="stylesheet" href="/css/style.css"><style>.wrap{max-width:640px;margin:0 auto;padding:24px 16px;text-align:center}.board{display:grid;gap:6px;justify-content:center;margin:16px auto}</style></head><body><header class="site-header"><a class="brand" href="/">勺子工坊</a><nav><a href="/games/">小游戏</a><a href="/tools/">工具箱</a><a href="/posts/">文章</a></nav></header><div class="wrap"><h1>2048</h1><p>分数 <b id="score">0</b> <button onclick="init()">重开</button></p><div id="b" class="board" style="grid-template-columns:repeat(4,72px)"></div><p style="color:var(--muted)">方向键 / WASD / 触摸滑动</p>
+<script>
+let g,s;const B=document.getElementById('b');
+function init(){g=Array(16).fill(0);s=0;add();add();draw()}
+function add(){let e=g.map((v,i)=>v?null:i).filter(v=>v!==null);if(e.length)g[e[Math.random()*e.length|0]]=Math.random()<.9?2:4}
+function draw(){document.getElementById('score').textContent=s;B.innerHTML=g.map(v=>`<div style="width:72px;height:72px;display:flex;align-items:center;justify-content:center;border-radius:10px;font-size:24px;font-weight:700;background:${v?'hsl('+(40-Math.log2(v)*4)+',70%,'+(65-Math.log2(v)*3)+'%)':'#1a1e27'};color:${v>4?'#fff':'#333'}">${v||''}</div>`).join('')}
+function move(dir){let old=g.join();for(let r=0;r<4;r++){let idx=[0,1,2,3].map(i=>dir<2?r*4+i:i*4+r);if(dir%2)idx.reverse();let vals=idx.map(i=>g[i]).filter(v=>v);for(let i=0;i<vals.length-1;i++)if(vals[i]===vals[i+1]){vals[i]*=2;s+=vals[i];vals.splice(i+1,1)}while(vals.length<4)vals.push(0);idx.forEach((p,i)=>g[p]=vals[i])}if(g.join()!==old){add();draw();if(!g.includes(0))setTimeout(()=>alert('没空格了，分数 '+s),50)}}
+addEventListener('keydown',e=>{let m={ArrowLeft:0,ArrowRight:1,ArrowUp:2,ArrowDown:3,a:0,d:1,w:2,s:3}[e.key];if(m!==undefined){e.preventDefault();move(m)}});
+let tx,ty;addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY});
+addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.max(Math.abs(dx),Math.abs(dy))>30)move(Math.abs(dx)>Math.abs(dy)?(dx>0?1:0):(dy>0?3:2))});
+init();
+</script></div></body></html>
