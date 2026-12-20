@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>图床 · 勺子工坊</title><link rel="stylesheet" href="/css/style.css?v=4">
+<style>.wrap{max-width:920px;margin:0 auto;padding:24px 16px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;margin-top:16px}.item{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px}.item img{width:100%;height:140px;object-fit:cover;border-radius:8px;margin:0}.item input{font-size:12px;margin:8px 0}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}#drop{border:2px dashed var(--border);border-radius:14px;padding:36px;text-align:center;color:var(--muted)}</style></head>
+<body><header class="site-header"><a class="brand" href="/">勺子工坊</a><nav><a href="/">首页</a><a href="/games/">小游戏</a><a href="/tools/">工具箱</a><a href="/posts/">文章</a><a href="/about/">关于</a><a href="/admin/">写文章</a></nav></header>
+<div class="wrap"><h1>图床</h1>
+<div id="loginBox"><p style="color:var(--muted)">输入管理密码进入图床，上传后生成图片链接。</p>
+<input type="password" id="pwd" placeholder="管理密码" style="max-width:320px"><div class="row"><button onclick="login()">进入</button><span id="loginMsg"></span></div></div>
+<div id="main" style="display:none">
+<div id="drop">把图片拖到这里，或 <button onclick="document.getElementById('file').click()">选择图片</button><input type="file" id="file" accept="image/*" multiple hidden></div>
+<div class="row"><button onclick="load()">刷新列表</button><span id="msg"></span></div>
+<div class="grid" id="grid"></div></div></div>
+<footer><div class="qr-card"><img src="/images/qr-home.png" alt="勺子工坊主页二维码" width="96" height="96"><div><strong>手机扫一扫</strong><span>打开勺子工坊主页<br>shaozi.ccwu.cc</span></div></div><p>© 2026 shaozi · 用 Hugo 生成，托管在 Cloudflare Pages · <a href="/admin/">写文章</a></p></footer>
+<script src="/js/player.js?v=4"></script>
+<script>
+let password="";const $=id=>document.getElementById(id);
+async function api(body){const r=await fetch("/api/admin",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({password,...body})});const d=await r.json();if(!r.ok)throw new Error(d.error||r.status);return d}
+async function login(){password=$("pwd").value;try{await api({action:"login"});$("loginBox").style.display="none";$("main").style.display="block";load()}catch(e){$("loginMsg").textContent=e.message}}
+$("pwd").addEventListener("keydown",e=>{if(e.key==="Enter")login()});
+async function load(){try{const d=await api({action:"listImages"});$("grid").innerHTML=d.images.reverse().map(im=>`<div class="item"><img src="${im.url}"><input readonly value="https://shaozi.ccwu.cc${im.url}" onclick="this.select();navigator.clipboard&&navigator.clipboard.writeText(this.value)"><div class="row"><button onclick="copyMd('${im.url}')">复制 Markdown</button><button onclick="del('${im.name}',this)">删除</button></div></div>`).join("");$("msg").textContent="共 "+d.images.length+" 张，点击链接框自动复制"}catch(e){$("msg").textContent=e.message}}
+function copyMd(url){navigator.clipboard&&navigator.clipboard.writeText("![图片](https://shaozi.ccwu.cc"+url+")");$("msg").textContent="Markdown 已复制"}
+async function del(name,btn){if(btn.dataset.c!=="1"){btn.dataset.c="1";btn.textContent="再点确认删除";setTimeout(()=>{btn.dataset.c="";btn.textContent="删除"},3000);return}try{await api({action:"deleteImage",name});load()}catch(e){alert(e.message)}}
+async function upload(file){$("msg").textContent="上传中 "+file.name;const data=await new Promise(res=>{const r=new FileReader();r.onload=()=>res(r.result.split(",")[1]);r.readAsDataURL(file)});await api({action:"upload",name:file.name,data});$("msg").textContent="上传成功，一两分钟后链接生效";load()}
+$("file").addEventListener("change",async e=>{for(const f of e.target.files)await upload(f).catch(err=>alert(err.message))});
+$("drop").addEventListener("dragover",e=>e.preventDefault());
+$("drop").addEventListener("drop",async e=>{e.preventDefault();for(const f of e.dataTransfer.files)if(f.type.startsWith("image/"))await upload(f).catch(err=>alert(err.message))});
+</script></body></html>
