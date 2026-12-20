@@ -1,0 +1,31 @@
+baseURL = "https://shaozi.ccwu.cc/"
+locale = "zh-CN"
+title = "勺子工坊"
+enableRobotsTXT = true
+[params]
+  description = "勺子工坊：小游戏、实用工具和折腾记录。"
+  author = "shaozi"
+[taxonomies]
+  category = "categories"
+  tag = "tags"
+[menu]
+  [[menu.main]]
+    name = "首页"
+    url = "/"
+    weight = 1
+  [[menu.main]]
+    name = "小游戏"
+    url = "/games/"
+    weight = 2
+  [[menu.main]]
+    name = "工具箱"
+    url = "/tools/"
+    weight = 3
+  [[menu.main]]
+    name = "文章"
+    url = "/posts/"
+    weight = 4
+  [[menu.main]]
+    name = "关于"
+    url = "/about/"
+    weight = 5

@@ -1,0 +1,7 @@
+{{ define "main" }}
+<article class="post">
+  <h1>{{ .Title }}</h1>
+  {{ if not .Date.IsZero }}<p class="meta">{{ .Date.Format "2006-01-02" }}{{ with .Params.categories }} · {{ delimit . "、" }}{{ end }}</p>{{ end }}
+  {{ .Content }}
+</article>
+{{ end }}
