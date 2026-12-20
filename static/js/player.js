@@ -1,8 +1,7 @@
 (function(){
 const tracks=[
- {name:"SoundHelix Song 1",src:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",cover:""},
- {name:"SoundHelix Song 2",src:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3",cover:""},
- {name:"SoundHelix Song 3",src:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3",cover:""}
+ {name:"Carefree - Kevin MacLeod",src:"/music/carefree.mp3",cover:"/music/carefree.jpg"},
+ {name:"Wallpaper - Kevin MacLeod",src:"/music/wallpaper.mp3",cover:"/music/wallpaper.jpg"}
 ];
 let i=0,timer;const audio=new Audio();audio.preload="none";
 const box=document.createElement("div");box.id="musicBox";
