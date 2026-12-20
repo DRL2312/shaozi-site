@@ -82,6 +82,15 @@ export async function onRequestPost({ request, env }) {
       return json({ url: "/" + path.replace("static/", "") });
     }
 
+    if (body.action === "listImages") {
+      const files = await gh(env, "static/images");
+      return json({ images: files.filter(f => /\.(png|jpe?g|gif|webp)$/i.test(f.name)).map(f => ({ name: f.name, url: "/images/" + f.name, size: f.size })) });
+    }
+    if (body.action === "deleteImage") {
+      const c = await gh(env, "static/images/" + body.name);
+      await gh(env, "static/images/" + body.name, { method: "DELETE", body: JSON.stringify({ message: "删除图片 " + body.name, sha: c.sha }) });
+      return json({ ok: true });
+    }
     if (body.action === "publish") {
       const now = new Date(Date.now() + 8 * 3600 * 1000);
       const date = now.toISOString().slice(0, 10);
