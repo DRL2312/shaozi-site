@@ -14,8 +14,8 @@ function load(){audio.src=tracks[i].src;name.textContent=tracks[i].name;
   if(tracks[i].cover){disc.style.backgroundImage="url("+tracks[i].cover+")";icon.style.display="none"}
   else{disc.style.backgroundImage="";icon.style.display=""}}
 function placePanel(){
-  const r=box.getBoundingClientRect();
-  const onRight=r.left>innerWidth/2;
+  const r=disc.getBoundingClientRect();
+  const onRight=(r.left+r.right)/2>innerWidth/2;
   box.classList.toggle("panel-left",onRight);
 }
 function showPanel(){placePanel();panel.classList.add("open");clearTimeout(timer);
@@ -36,10 +36,10 @@ panel.onmouseenter=()=>clearTimeout(timer);
 panel.onmouseleave=()=>{timer=setTimeout(()=>panel.classList.remove("open"),1500)};
 
 // restore position, default left side
-try{const pos=JSON.parse(localStorage.getItem("musicPos2"));
-  if(pos){box.style.left=pos.x+"px";box.style.top=pos.y+"px";box.style.bottom="auto"}}catch(e){}
+try{const pos=JSON.parse(localStorage.getItem("musicPos3"));
+  if(pos){box.style.left=Math.max(0,Math.min(innerWidth-56,pos.x))+"px";box.style.top=Math.max(4,Math.min(innerHeight-60,pos.y))+"px";box.style.bottom="auto"}}catch(e){}
 function edgeCheck(){
-  const r=box.getBoundingClientRect();
+  const r=disc.getBoundingClientRect();
   box.classList.toggle("edge-left",r.left<6);
   box.classList.toggle("edge-right",r.right>innerWidth-6);
 }
@@ -60,7 +60,7 @@ disc.addEventListener("pointermove",e=>{
   if(Math.abs(dx)+Math.abs(dy)>6)moved=true;
   if(moved){
     panel.classList.remove("open");
-    box.style.left=Math.max(-28,Math.min(innerWidth-28,ox+dx))+"px";
+    box.style.left=Math.max(0,Math.min(innerWidth-56,ox+dx))+"px";
     box.style.top=Math.max(4,Math.min(innerHeight-60,oy+dy))+"px";
     box.style.bottom="auto";
   }
@@ -68,13 +68,13 @@ disc.addEventListener("pointermove",e=>{
 disc.addEventListener("pointerup",()=>{
   dragging=false;
   if(moved){
-    try{localStorage.setItem("musicPos2",JSON.stringify({x:parseInt(box.style.left),y:parseInt(box.style.top)}))}catch(e){}
-    edgeCheck();
+    try{localStorage.setItem("musicPos3",JSON.stringify({x:parseInt(box.style.left),y:parseInt(box.style.top)}))}catch(e){}
+    placePanel();edgeCheck();
   }else{
     // plain click: open panel and toggle play
     if(panel.classList.contains("open")){togglePlay();showPanel()}
     else{showPanel();if(audio.paused)togglePlay()}
   }
 });
-load();edgeCheck();
+load();placePanel();edgeCheck();
 })();
