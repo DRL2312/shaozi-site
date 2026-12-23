@@ -78,3 +78,20 @@ disc.addEventListener("pointerup",()=>{
 });
 load();placePanel();edgeCheck();
 })();
+
+// day / night theme toggle, fixed bottom-left
+(function(){
+  const saved=localStorage.getItem("theme");
+  const initial=saved||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");
+  document.documentElement.dataset.theme=initial;
+  const btn=document.createElement("button");
+  btn.id="themeToggle";btn.type="button";btn.title="切换白天 / 黑夜";
+  btn.setAttribute("aria-label","切换白天 / 黑夜");
+  const render=()=>btn.textContent=document.documentElement.dataset.theme==="light"?"🌙":"☀️";
+  render();document.body.appendChild(btn);
+  btn.onclick=()=>{
+    const next=document.documentElement.dataset.theme==="light"?"dark":"light";
+    document.documentElement.dataset.theme=next;
+    localStorage.setItem("theme",next);render();
+  };
+})();
