@@ -19,7 +19,18 @@ var bubble=kb.querySelector('#kbBubble');
 var lines=['哎呀，被你发现啦~','别戳啦，痒痒的！','今天也要加油哦，博士！','勺子工坊，天下第一！','走累了…陪我歇会儿？','嘿嘿，你又来啦~','要去玩小游戏吗？','戳戳戳，戳出星星啦★'];
 var li=0,talking=false,state=null;
 kb.style.pointerEvents='auto';kb.style.cursor='pointer';
-kb.addEventListener('click',function(e){e.stopPropagation();
+var drag=null,moved=false;
+try{var saved=JSON.parse(localStorage.getItem('kbPos')||'null');
+if(saved){kb.style.left=saved.x+'px';kb.style.top=saved.y+'px';kb.style.right='auto';kb.style.bottom='auto'}}catch(err){}
+kb.addEventListener('pointerdown',function(e){drag={dx:e.clientX-kb.offsetLeft,dy:e.clientY-kb.offsetTop};moved=false;kb.setPointerCapture(e.pointerId)});
+kb.addEventListener('pointermove',function(e){if(!drag)return;
+var nx=e.clientX-drag.dx,ny=e.clientY-drag.dy;
+if(Math.abs(nx-kb.offsetLeft)+Math.abs(ny-kb.offsetTop)>4)moved=true;
+kb.style.left=Math.max(0,Math.min(innerWidth-150,nx))+'px';
+kb.style.top=Math.max(0,Math.min(innerHeight-170,ny))+'px';
+kb.style.right='auto';kb.style.bottom='auto'});
+kb.addEventListener('pointerup',function(){if(drag&&moved){try{localStorage.setItem('kbPos',JSON.stringify({x:kb.offsetLeft,y:kb.offsetTop}))}catch(err){}}drag=null});
+kb.addEventListener('click',function(e){e.stopPropagation();if(moved){moved=false;return}
 bubble.textContent=lines[li++%lines.length];bubble.classList.add('show');
 talking=true;if(state){try{state.setAnimation(0,'Interact',false);state.addAnimation(0,'Relax',true,0)}catch(err){}}
 clearTimeout(kb._t);kb._t=setTimeout(function(){bubble.classList.remove('show');talking=false},2800)});
@@ -38,7 +49,7 @@ var last=Date.now();
 (function load(){if(assets.isLoadingComplete()){
 var atlas=assets.get(base+'.atlas');
 var loader=new spine.AtlasAttachmentLoader(atlas);
-var binary=new spine.SkeletonBinary(loader);binary.scale=1.5;
+var binary=new spine.SkeletonBinary(loader);binary.scale=2.3;
 var data=binary.readSkeletonData(assets.get(base+'.skel'));
 skeleton=new spine.Skeleton(data);
 state=new spine.AnimationState(new spine.AnimationStateData(data));
