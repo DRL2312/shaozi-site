@@ -149,3 +149,4 @@ a{color:#c2256b}
 #kbImg{animation:none!important}
 #kanbanWalk{width:190px!important}
 #kbImg{width:190px!important;height:190px!important;object-fit:contain}
+body.dark .card p,body.dark .card a{color:#fff!important;opacity:1!important}
