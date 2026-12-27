@@ -100,3 +100,17 @@ a{color:#c2256b}
 #kanbanWalk img{width:92px;height:92px;object-fit:contain;animation:walkBob .45s ease-in-out infinite alternate}
 @keyframes walkBob{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-8px) rotate(3deg)}}
 #typeLine{text-align:center;font-size:16px;color:#8a3a63;min-height:24px;margin:6px 0 14px;text-shadow:0 1px 0 #fff}
+
+/* v11 修复：看板娘透明底缩小、夜间深色卡片、音乐按钮露全 */
+#kanbanWalk{width:72px;z-index:40;opacity:.96}
+#kanbanWalk img{width:72px;height:72px;filter:drop-shadow(0 3px 5px rgba(160,40,100,.35))}
+[data-theme="dark"] body::before,body[data-theme="dark"]::before{background:rgba(24,10,34,.62)}
+:root[data-theme="dark"] .site-header,:root[data-theme="dark"] footer,:root[data-theme="dark"] .card,:root[data-theme="dark"] .tool,:root[data-theme="dark"] article,:root[data-theme="dark"] .qr-card{background:rgba(34,20,48,.72)!important;border-color:rgba(255,126,182,.5)!important;color:#f5e9f2!important}
+:root[data-theme="dark"] body{color:#f5e9f2}
+:root[data-theme="dark"] a{color:#ffb3d4}
+:root[data-theme="dark"] #typeLine{color:#ffd3e8;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+:root[data-theme="dark"] textarea,:root[data-theme="dark"] input,:root[data-theme="dark"] select{background:rgba(34,20,48,.8)!important;color:#f5e9f2!important}
+#musicBox.edge-left{transform:translateX(-28%)!important}
+#musicBox.edge-right{transform:translateX(28%)!important}
+#musicDisc{background-color:rgba(255,255,255,.85)!important}
+#musicPanel{background:rgba(255,255,255,.88)!important;color:#4a3550!important;z-index:80}
