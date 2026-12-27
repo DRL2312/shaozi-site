@@ -147,3 +147,5 @@ a{color:#c2256b}
 #kbBubble{z-index:10000!important;max-width:220px;white-space:normal;text-align:center}
 #kanbanWalk img{animation:none!important}
 #kbImg{animation:none!important}
+#kanbanWalk{width:190px!important}
+#kbImg{width:190px!important;height:190px!important;object-fit:contain}
