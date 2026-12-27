@@ -156,3 +156,5 @@ article img,main img{max-width:min(420px,100%)!important;height:auto!important;w
 :root[data-theme="dark"] .card,:root[data-theme="dark"] .card p,:root[data-theme="dark"] .card a,:root[data-theme="dark"] .card h2,:root[data-theme="dark"] .card h3{color:#fff!important;opacity:1!important}
 
 #kanbanWalk,#kanbanWalk img{cursor:cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30'%3E%3Cpath d='M10 3 Q13 2 13.5 6 L13.5 13 L20 10 Q23 9 22 13 L20 22 Q19 27 13 27 L10 27 Q4 27 3 20 L2 13 Q1.5 9 5 10 L7.5 11 L7.5 6 Q7.5 3 10 3Z' fill='white' stroke='%23ff7eb6' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E") 8 3,pointer!important}
+
+#kanbanWalk,#kanbanWalk *,#kbImg{cursor:cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30'%3E%3Cpath d='M10 3 Q13 2 13.5 6 L13.5 13 L20 10 Q23 9 22 13 L20 22 Q19 27 13 27 L10 27 Q4 27 3 20 L2 13 Q1.5 9 5 10 L7.5 11 L7.5 6 Q7.5 3 10 3Z' fill='white' stroke='%23ff7eb6' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E") 8 3,pointer!important}
