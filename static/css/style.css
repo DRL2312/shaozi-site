@@ -133,3 +133,4 @@ a{color:#c2256b}
 #kanbanWalk{width:110px}
 #kbCanvas{width:110px;height:126px;display:block}
 #kbBubble{bottom:130px}
+#kanbanWalk{left:auto!important;right:10px;bottom:6px}

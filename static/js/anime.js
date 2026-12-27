@@ -21,14 +21,9 @@ var li=0,talking=false,state=null;
 kb.style.pointerEvents='auto';kb.style.cursor='pointer';
 kb.addEventListener('click',function(e){e.stopPropagation();
 bubble.textContent=lines[li++%lines.length];bubble.classList.add('show');
-talking=true;if(state){try{state.setAnimation(0,'Interact',false);state.addAnimation(0,'Move',true,0)}catch(err){}}
+talking=true;if(state){try{state.setAnimation(0,'Interact',false);state.addAnimation(0,'Relax',true,0)}catch(err){}}
 clearTimeout(kb._t);kb._t=setTimeout(function(){bubble.classList.remove('show');talking=false},2800)});
-var x=0,dir=1,skeleton=null;
-(function walk(){if(!talking){x+=dir*1.15;var max=innerWidth-110;
-if(x>max){x=max;dir=-1}if(x<0){x=0;dir=1}}
-kb.style.left=x+'px';
-if(skeleton)skeleton.scaleX=dir<0?-1:1;
-requestAnimationFrame(walk)})();
+var skeleton=null;
 var sc=document.createElement('script');
 sc.src='https://cdn.jsdelivr.net/gh/EsotericSoftware/spine-runtimes@3.8/spine-ts/build/spine-webgl.js';
 sc.onload=function(){try{
@@ -47,7 +42,7 @@ var binary=new spine.SkeletonBinary(loader);binary.scale=0.55;
 var data=binary.readSkeletonData(assets.get(base+'.skel'));
 skeleton=new spine.Skeleton(data);
 state=new spine.AnimationState(new spine.AnimationStateData(data));
-state.setAnimation(0,'Move',true);
+state.setAnimation(0,'Relax',true);
 skeleton.x=140;skeleton.y=18;
 (function render(){var now=Date.now(),dt=(now-last)/1000;last=now;
 ctx.gl.clearColor(0,0,0,0);ctx.gl.clear(ctx.gl.COLOR_BUFFER_BIT);
