@@ -123,10 +123,13 @@ a{color:#c2256b}
 #discIcon{display:none}
 #discIcon{display:flex!important;align-items:center;justify-content:center}
 #musicDisc::after{content:none!important}
-#kanbanWalk{width:84px;bottom:2px}
-#kbSprite{width:84px;height:84px;background-size:336px 84px;background-repeat:no-repeat;filter:drop-shadow(0 3px 5px rgba(160,40,100,.35))}
-#kbBubble{position:absolute;bottom:88px;left:50%;transform:translateX(-50%) scale(.8);background:#fff;border:2px solid #ff7eb6;border-radius:12px;padding:6px 10px;font-size:13px;color:#8a3a63;white-space:nowrap;opacity:0;pointer-events:none;transition:all .25s}
+#kanbanWalk{width:72px;bottom:2px}
+#kbSprite{width:72px;height:144px;background-size:288px 144px;background-repeat:no-repeat;filter:drop-shadow(0 3px 5px rgba(160,40,100,.35))}
+#kbBubble{position:absolute;bottom:148px;left:50%;transform:translateX(-50%) scale(.8);background:#fff;border:2px solid #ff7eb6;border-radius:12px;padding:6px 10px;font-size:13px;color:#8a3a63;white-space:nowrap;opacity:0;pointer-events:none;transition:all .25s}
 #kbBubble.show{opacity:1;transform:translateX(-50%) scale(1)}
 #kbBubble::after{content:'';position:absolute;top:100%;left:50%;margin-left:-6px;border:6px solid transparent;border-top-color:#ff7eb6}
 .kb-jump #kbSprite{animation:kbJump .55s ease}
 @keyframes kbJump{0%{margin-bottom:0}35%{margin-bottom:26px}60%{margin-bottom:0}80%{margin-bottom:10px}100%{margin-bottom:0}}
+#kanbanWalk{width:110px}
+#kbCanvas{width:110px;height:126px;display:block}
+#kbBubble{bottom:130px}
