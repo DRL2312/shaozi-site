@@ -54,7 +54,7 @@ var data=binary.readSkeletonData(assets.get(base+'.skel'));
 skeleton=new spine.Skeleton(data);
 state=new spine.AnimationState(new spine.AnimationStateData(data));
 state.setAnimation(0,'Relax',true);
-skeleton.x=140;skeleton.y=18;
+skeleton.x=55;skeleton.y=18;
 (function render(){var now=Date.now(),dt=(now-last)/1000;last=now;
 ctx.gl.clearColor(0,0,0,0);ctx.gl.clear(ctx.gl.COLOR_BUFFER_BIT);
 state.update(dt);state.apply(skeleton);skeleton.updateWorldTransform();
