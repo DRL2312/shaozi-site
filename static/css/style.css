@@ -140,3 +140,6 @@ a{color:#c2256b}
 #kanbanWalk{width:120px}
 #kbImg{width:120px;display:block;pointer-events:none}
 #kbBubble{bottom:146px}
+#kanbanWalk{width:170px!important}
+#kbImg{width:170px!important;height:auto!important}
+#kbBubble{bottom:206px}
