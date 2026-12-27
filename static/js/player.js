@@ -36,7 +36,7 @@ panel.onmouseenter=()=>clearTimeout(timer);
 panel.onmouseleave=()=>{timer=setTimeout(()=>panel.classList.remove("open"),1500)};
 
 // restore position, default left side
-try{const pos=JSON.parse(localStorage.getItem("musicPos3"));
+try{const pos=JSON.parse(localStorage.getItem("musicPos4"));
   if(pos){box.style.left=Math.max(0,Math.min(innerWidth-56,pos.x))+"px";box.style.top=Math.max(4,Math.min(innerHeight-60,pos.y))+"px";box.style.bottom="auto"}}catch(e){}
 function edgeCheck(){
   const r=disc.getBoundingClientRect();
@@ -68,7 +68,7 @@ disc.addEventListener("pointermove",e=>{
 disc.addEventListener("pointerup",()=>{
   dragging=false;
   if(moved){
-    try{localStorage.setItem("musicPos3",JSON.stringify({x:parseInt(box.style.left),y:parseInt(box.style.top)}))}catch(e){}
+    try{localStorage.setItem("musicPos4",JSON.stringify({x:parseInt(box.style.left),y:parseInt(box.style.top)}))}catch(e){}
     placePanel();edgeCheck();
   }else{
     // plain click: open panel and toggle play
