@@ -6,13 +6,13 @@ const tracks=[
 let i=0,timer=null;
 const audio=new Audio();audio.preload="none";
 const box=document.createElement("div");box.id="musicBox";
-box.innerHTML='<button id="musicDisc" title="音乐"><span id="discIcon">♪</span></button><div id="musicPanel"><div id="musicName"></div><div class="mBtns"><button id="mPrev">⏮</button><button id="mPlay">▶</button><button id="mNext">⏭</button></div></div>';
+box.innerHTML='<button id="musicDisc" title="音乐"><span id="discIcon"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M9 18V6l10-2v11" fill="none" stroke="#c2256b" stroke-width="2.4" stroke-linecap="round"/><circle cx="6.5" cy="18" r="2.8" fill="#c2256b"/><circle cx="16.5" cy="15" r="2.8" fill="#c2256b"/></svg></span></button><div id="musicPanel"><div id="musicName"></div><div class="mBtns"><button id="mPrev">⏮</button><button id="mPlay">▶</button><button id="mNext">⏭</button></div></div>';
 document.body.appendChild(box);
 const disc=box.querySelector("#musicDisc"),panel=box.querySelector("#musicPanel"),name=box.querySelector("#musicName"),playBtn=box.querySelector("#mPlay"),icon=box.querySelector("#discIcon");
 
 function load(){audio.src=tracks[i].src;name.textContent=tracks[i].name;
-  if(tracks[i].cover){disc.style.backgroundImage="url("+tracks[i].cover+")";icon.style.display="none"}
-  else{disc.style.backgroundImage="";icon.style.display=""}}
+  if(tracks[i].cover){disc.style.backgroundImage="none";icon.style.display="none"}
+  else{disc.style.backgroundImage="none";icon.style.display=""}}
 function placePanel(){
   const r=disc.getBoundingClientRect();
   const onRight=(r.left+r.right)/2>innerWidth/2;
