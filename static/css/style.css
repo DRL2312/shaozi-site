@@ -119,3 +119,5 @@ a{color:#c2256b}
 #discIcon{color:#c2256b!important;font-size:24px;text-shadow:0 1px 0 #fff}
 #discIcon{position:relative;z-index:2;line-height:1}
 #musicDisc{background-image:none!important}
+#musicDisc::after{content:'';width:26px;height:26px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 18V6l10-2v11' fill='none' stroke='%23c2256b' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='6.5' cy='18' r='2.8' fill='%23c2256b'/%3E%3Ccircle cx='16.5' cy='15' r='2.8' fill='%23c2256b'/%3E%3C/svg%3E") center/contain no-repeat}
+#discIcon{display:none}
