@@ -21,7 +21,7 @@ var li=0,talking=false,state=null;
 kb.style.pointerEvents='auto';kb.style.cursor='pointer';
 var drag=null,moved=false;
 try{var saved=JSON.parse(localStorage.getItem('kbPos')||'null');
-if(saved){kb.style.setProperty('left',saved.x+'px','important');kb.style.setProperty('top',saved.y+'px','important');kb.style.right='auto';kb.style.bottom='auto'}}catch(err){}
+if(saved){saved.x=Math.max(0,Math.min(innerWidth-170,saved.x));saved.y=Math.max(0,Math.min(innerHeight-210,saved.y));kb.style.setProperty('left',saved.x+'px','important');kb.style.setProperty('top',saved.y+'px','important');kb.style.right='auto';kb.style.bottom='auto'}}catch(err){}
 kb.addEventListener('pointerdown',function(e){drag={dx:e.clientX-kb.offsetLeft,dy:e.clientY-kb.offsetTop};moved=false;kb.setPointerCapture(e.pointerId)});
 kb.addEventListener('pointermove',function(e){if(!drag)return;
 var nx=e.clientX-drag.dx,ny=e.clientY-drag.dy;
