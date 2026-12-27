@@ -31,7 +31,7 @@ kb.style.top=Math.max(0,Math.min(innerHeight-210,ny))+'px';
 kb.style.right='auto';kb.style.bottom='auto'});
 kb.addEventListener('pointerup',function(){if(drag&&moved){try{localStorage.setItem('kbPos',JSON.stringify({x:kb.offsetLeft,y:kb.offsetTop}))}catch(err){}}drag=null});
 kb.addEventListener('click',function(e){e.stopPropagation();if(moved){moved=false;return}
-bubble.textContent=lines[li++%lines.length];bubble.classList.add('show');
+bubble.textContent=lines[li++%lines.length];bubble.classList.add('show');var bx=kb.offsetLeft;bubble.style.left=(bx<110?'110px':(bx>innerWidth-280?(170-(innerWidth-bx-170))+'px':'50%'));
 talking=true;if(state){try{state.setAnimation(0,'Interact',false);state.addAnimation(0,'Relax',true,0)}catch(err){}}
 clearTimeout(kb._t);kb._t=setTimeout(function(){bubble.classList.remove('show');talking=false},2800)});
 var skeleton=null;
