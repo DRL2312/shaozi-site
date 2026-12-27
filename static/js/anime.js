@@ -38,7 +38,7 @@ var last=Date.now();
 (function load(){if(assets.isLoadingComplete()){
 var atlas=assets.get(base+'.atlas');
 var loader=new spine.AtlasAttachmentLoader(atlas);
-var binary=new spine.SkeletonBinary(loader);binary.scale=0.55;
+var binary=new spine.SkeletonBinary(loader);binary.scale=1.5;
 var data=binary.readSkeletonData(assets.get(base+'.skel'));
 skeleton=new spine.Skeleton(data);
 state=new spine.AnimationState(new spine.AnimationStateData(data));
