@@ -153,3 +153,4 @@ body.dark .card p,body.dark .card a{color:#fff!important;opacity:1!important}
 #kanbanWalk{width:230px!important}
 #kbImg{width:230px!important;height:201px!important}
 article img,main img{max-width:min(420px,100%)!important;height:auto!important;width:auto!important}
+:root[data-theme="dark"] .card,:root[data-theme="dark"] .card p,:root[data-theme="dark"] .card a,:root[data-theme="dark"] .card h2,:root[data-theme="dark"] .card h3{color:#fff!important;opacity:1!important}
