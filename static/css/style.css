@@ -117,3 +117,5 @@ a{color:#c2256b}
 #musicBox.edge-left{transform:translateX(-12%)!important}
 #musicBox.edge-right{transform:translateX(12%)!important}
 #discIcon{color:#c2256b!important;font-size:24px;text-shadow:0 1px 0 #fff}
+#discIcon{position:relative;z-index:2;line-height:1}
+#musicDisc{background-image:none!important}

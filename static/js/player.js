@@ -6,7 +6,7 @@ const tracks=[
 let i=0,timer=null;
 const audio=new Audio();audio.preload="none";
 const box=document.createElement("div");box.id="musicBox";
-box.innerHTML='<button id="musicDisc" title="音乐"><span id="discIcon">🎵</span></button><div id="musicPanel"><div id="musicName"></div><div class="mBtns"><button id="mPrev">⏮</button><button id="mPlay">▶</button><button id="mNext">⏭</button></div></div>';
+box.innerHTML='<button id="musicDisc" title="音乐"><span id="discIcon">♪</span></button><div id="musicPanel"><div id="musicName"></div><div class="mBtns"><button id="mPrev">⏮</button><button id="mPlay">▶</button><button id="mNext">⏭</button></div></div>';
 document.body.appendChild(box);
 const disc=box.querySelector("#musicDisc"),panel=box.querySelector("#musicPanel"),name=box.querySelector("#musicName"),playBtn=box.querySelector("#mPlay"),icon=box.querySelector("#discIcon");
 
