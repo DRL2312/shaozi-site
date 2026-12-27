@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>图床 · 勺子工坊</title><link rel="stylesheet" href="/css/style.css?v=55">
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>图床 · 勺子工坊</title><link rel="stylesheet" href="/css/style.css?v=56">
 <style>.wrap{max-width:920px;margin:0 auto;padding:24px 16px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;margin-top:16px}.item{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px}.item img{width:100%;height:140px;object-fit:cover;border-radius:8px;margin:0}.item input{font-size:12px;margin:8px 0}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}#drop{border:2px dashed var(--border);border-radius:14px;padding:36px;text-align:center;color:var(--muted)}</style></head>
 <body><header class="site-header"><a class="brand" href="/">勺子工坊</a><nav><a href="/">首页</a><a href="/games/">小游戏</a><a href="/tools/">工具箱</a><a href="/posts/">文章</a><a href="/about/">关于</a><a href="/admin/">写文章</a></nav></header>
 <div class="wrap"><h1>图床</h1>
@@ -22,4 +22,4 @@ async function upload(file){$("msg").textContent="上传中 "+file.name;const da
 $("file").addEventListener("change",async e=>{for(const f of e.target.files)await upload(f).catch(err=>alert(err.message))});
 $("drop").addEventListener("dragover",e=>e.preventDefault());
 $("drop").addEventListener("drop",async e=>{e.preventDefault();for(const f of e.dataTransfer.files)if(f.type.startsWith("image/"))await upload(f).catch(err=>alert(err.message))});
-</script><script src="/js/anime.js?v=55"></script></body></html>
+</script><script src="/js/anime.js?v=56"></script></body></html>
