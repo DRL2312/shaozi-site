@@ -49,12 +49,12 @@ var last=Date.now();
 (function load(){if(assets.isLoadingComplete()){
 var atlas=assets.get(base+'.atlas');
 var loader=new spine.AtlasAttachmentLoader(atlas);
-var binary=new spine.SkeletonBinary(loader);binary.scale=2.3;
+var binary=new spine.SkeletonBinary(loader);binary.scale=0.85;
 var data=binary.readSkeletonData(assets.get(base+'.skel'));
 skeleton=new spine.Skeleton(data);
 state=new spine.AnimationState(new spine.AnimationStateData(data));
 state.setAnimation(0,'Relax',true);
-skeleton.x=55;skeleton.y=18;
+skeleton.x=15;skeleton.y=18;
 (function render(){var now=Date.now(),dt=(now-last)/1000;last=now;
 ctx.gl.clearColor(0,0,0,0);ctx.gl.clear(ctx.gl.COLOR_BUFFER_BIT);
 state.update(dt);state.apply(skeleton);skeleton.updateWorldTransform();
