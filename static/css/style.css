@@ -152,3 +152,4 @@ a{color:#c2256b}
 body.dark .card p,body.dark .card a{color:#fff!important;opacity:1!important}
 #kanbanWalk{width:230px!important}
 #kbImg{width:230px!important;height:201px!important}
+article img,main img{max-width:min(420px,100%)!important;height:auto!important;width:auto!important}
