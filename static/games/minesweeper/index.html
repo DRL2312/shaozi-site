@@ -8,4 +8,4 @@ function draw(){B.innerHTML=Array.from({length:81},(_,i)=>{let t='',bg='#2a2f3d'
 function clickCell(i){if(over)return;if(mines.has(i)){over=true;mines.forEach(m=>open.add(m));draw();document.getElementById('info').textContent='踩雷了，重开再来';return}reveal(i);draw();if(open.size===81-M){over=true;document.getElementById('info').textContent='🎉 扫雷成功！'}}
 function flagCell(i){if(open.has(i))return;flag.has(i)?flag.delete(i):flag.add(i);draw()}
 init();
-</script></div><footer><div class="qr-card"><img src="/images/qr-home.png" alt="勺子工坊主页二维码" width="96" height="96"><div><strong>手机扫一扫</strong><span>打开勺子工坊主页<br>shaozi.ccwu.cc</span></div></div><p>© 2026 shaozi · 用 Hugo 生成，托管在 Cloudflare Pages · <a href="/admin/">写文章</a></p></footer><script src="/js/player.js?v=11"></script></body></html>
+</script></div><footer><div class="qr-card"><img src="/images/qr-home.png" alt="勺子工坊主页二维码" width="96" height="96"><div><strong>手机扫一扫</strong><span>打开勺子工坊主页<br>shaozi.ccwu.cc</span></div></div><p>© 2026 shaozi · 用 Hugo 生成，托管在 Cloudflare Pages · <a href="/admin/">写文章</a></p></footer><script src="/js/player.js?v=11"></script><script src="/js/anime.js?v=54"></script></body></html>
