@@ -35,40 +35,25 @@ bubble.textContent=lines[li++%lines.length];bubble.classList.add('show');
 talking=true;if(state){try{state.setAnimation(0,'Interact',false);state.addAnimation(0,'Relax',true,0)}catch(err){}}
 clearTimeout(kb._t);kb._t=setTimeout(function(){bubble.classList.remove('show');talking=false},2800)});
 var skeleton=null;
-var sc=document.createElement('script');
-sc.src='https://cdn.jsdelivr.net/gh/EsotericSoftware/spine-runtimes@3.8/spine-ts/build/spine-webgl.js';
-sc.onload=function(){try{
+function loadScript(src,cb){var s=document.createElement('script');s.src=src;s.onload=cb;document.head.appendChild(s)}
+loadScript('https://cdn.jsdelivr.net/npm/pixi.js@6.5.10/dist/browser/pixi.min.js',function(){
+loadScript('https://cdn.jsdelivr.net/npm/pixi-spine@3.0.16/dist/pixi-spine.umd.js',function(){try{
 var canvas=kb.querySelector('#kbCanvas');
-var ctx=new spine.webgl.ManagedWebGLRenderingContext(canvas,{alpha:true});
-var renderer=new spine.webgl.SceneRenderer(canvas,ctx);
-var assets=new spine.webgl.AssetManager(ctx);
+var app=new PIXI.Application({view:canvas,width:280,height:320,transparent:true,antialias:true});
 var base='https://torappu.prts.wiki/assets/char_spine/char_4228_closur/defaultskin/build/build_char_4228_closur';
-assets.loadTextureAtlas(base+'.atlas');
-assets.loadBinary(base+'.skel');
-var last=Date.now();
-(function load(){if(assets.isLoadingComplete()){
-var atlas=assets.get(base+'.atlas');
-var loader=new spine.AtlasAttachmentLoader(atlas);
-var binary=new spine.SkeletonBinary(loader);binary.scale=1;
-var data=binary.readSkeletonData(assets.get(base+'.skel'));
-skeleton=new spine.Skeleton(data);
-state=new spine.AnimationState(new spine.AnimationStateData(data));
-state.setAnimation(0,'Relax',true);
-skeleton.x=0;skeleton.y=0;skeleton.updateWorldTransform();
-var off=new spine.Vector2(),size=new spine.Vector2();
-skeleton.getBounds(off,size);
-renderer.camera.position.x=off.x+size.x/2;
-renderer.camera.position.y=off.y+size.y/2;
-renderer.camera.zoom=Math.max(size.x/260,size.y/300);
-renderer.camera.update();
-(function render(){var now=Date.now(),dt=(now-last)/1000;last=now;
-ctx.gl.clearColor(0,0,0,0);ctx.gl.clear(ctx.gl.COLOR_BUFFER_BIT);
-state.update(dt);state.apply(skeleton);skeleton.updateWorldTransform();
-renderer.begin();renderer.drawSkeleton(skeleton,false);renderer.end();
-requestAnimationFrame(render)})();
-}else requestAnimationFrame(load)})();
-}catch(err){}};
-document.head.appendChild(sc);
+app.loader.add('closur',base+'.skel').load(function(loader,res){
+var sp=new PIXI.spine.Spine(res.closur.spineData);
+var b=sp.getLocalBounds();
+var sc=Math.min(250/b.width,290/b.height);
+sp.scale.set(sc);
+sp.x=140-b.x*sc-b.width*sc/2;
+sp.y=300-b.y*sc-b.height*sc;
+app.stage.addChild(sp);
+sp.state.setAnimation(0,'Relax',true);
+state={setAnimation:function(t,n,l){sp.state.setAnimation(t,n,l)},
+addAnimation:function(t,n,l,d){sp.state.addAnimation(t,n,l,d)}};
+});
+}catch(err){}})});
 var main=document.querySelector('main');
 if(main&&location.pathname==='/'){var t=document.createElement('div');t.id='typeLine';
 main.insertBefore(t,main.firstChild);
